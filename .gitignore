@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+dist-electron/
+build/
+out/
+release/
+*.tsbuildinfo
+
+# Native macOS SwiftPM & app bundles
+packages/macos/.build/
+packages/macos/.swiftpm/
+*.app/
+
+# Logs & runtime state
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.knotty/
+.claude/worktrees/
+
+# Coverage & test artifacts
+coverage/
+.vitest/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo

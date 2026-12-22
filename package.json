@@ -1,0 +1,45 @@
+{
+  "name": "knotty-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Knotty (结绳记事) — floating transparent desktop task-tracking widget & bidirectional MCP agent controller",
+  "type": "module",
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "build:shared": "pnpm --filter @knotty/shared build",
+    "build:daemon": "pnpm --filter @knotty/daemon build",
+    "build:mcp": "pnpm --filter @knotty/mcp-server build",
+    "build:desktop": "pnpm --filter @knotty/desktop build",
+    "build:macos": "cd packages/macos && swift build -c release",
+    "install:macos": "bash packages/macos/scripts/install-macos.sh",
+    "dev": "pnpm --parallel --filter @knotty/daemon --filter @knotty/desktop dev",
+    "dev:daemon": "pnpm --filter @knotty/daemon dev",
+    "dev:mcp": "pnpm --filter @knotty/mcp-server dev",
+    "dev:desktop": "pnpm --filter @knotty/desktop dev",
+    "dev:electron": "pnpm --filter @knotty/desktop dev:electron",
+    "start": "pnpm --filter @knotty/desktop start:electron",
+    "start:desktop": "pnpm --filter @knotty/desktop start:electron",
+    "start:macos": "bash -c 'if [ -d /Applications/Knotty.app ]; then open /Applications/Knotty.app; else open \"$HOME/Applications/Knotty.app\"; fi'",
+    "start:daemon": "pnpm --filter @knotty/daemon start",
+    "start:mcp": "pnpm --filter @knotty/mcp-server start",
+    "start:mcp:http": "pnpm --filter @knotty/mcp-server start -- --http",
+    "test": "pnpm -r test",
+    "test:shared": "pnpm --filter @knotty/shared test",
+    "test:daemon": "pnpm --filter @knotty/daemon test",
+    "test:mcp": "pnpm --filter @knotty/mcp-server test",
+    "test:desktop": "pnpm --filter @knotty/desktop test",
+    "test:macos": "cd packages/macos && swift test",
+    "typecheck": "pnpm -r typecheck",
+    "clean": "pnpm -r clean"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
